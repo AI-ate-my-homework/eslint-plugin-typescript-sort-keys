@@ -18,7 +18,9 @@ type RuleOptions = InterfaceRuleOptions & StringEnumRuleOptions
 type TSType = TSESTree.TypeElement | TSESTree.TSEnumMember
 
 function createNodeSwapper(context: UtilRuleContext<string, RuleOptions>) {
-  const sourceCode = context.getSourceCode() as SourceCode & {
+  // `context.sourceCode` exists from ESLint 8.40; `getSourceCode()` is gone in ESLint 10
+  const sourceCode = ((context as typeof context & { sourceCode?: SourceCode })
+    .sourceCode ?? context.getSourceCode()) as SourceCode & {
     lineStartIndices: number[]
   }
 
